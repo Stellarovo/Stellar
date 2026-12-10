@@ -1,0 +1,398 @@
+## 忽略 Visual Studio 临时文件、构建输出，以及
+## 常见 Visual Studio 扩展生成的辅助文件。
+##
+## 本文件规则参考 GitHub 官方 VisualStudio.gitignore 模板。
+
+# 用户个人配置文件（本机解决方案设置、用户选项等）。
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# 用户个人配置文件（本机解决方案设置、用户选项等）。 (MonoDevelop/Xamarin Studio)
+*.userprefs
+
+# Mono 工具自动生成的文件。
+mono_crash.*
+
+# 编译与发布产生的中间目录和输出文件。
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio 2015/2017 的缓存与选项目录。
+.vs/
+# 如果构建任务会在 wwwroot 生成静态文件，可取消下一条规则的注释。
+#wwwroot/
+
+# Visual Studio 2017 自动生成的配置/缓存文件。
+Generated\ Files/
+
+# MSTest 测试结果目录。
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# NUnit 测试运行结果。
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+
+# ATL 项目的构建输出。
+[Dd]ebugPS/
+[Rr]eleasePS/
+dlldata.c
+
+# 性能基准测试结果。
+BenchmarkDotNet.Artifacts/
+
+# .NET Core 构建、运行时生成文件。
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ASP.NET 脚手架生成文件。
+ScaffoldingReadMe.txt
+
+# StyleCop 静态代码分析配置与缓存。
+StyleCopReport.xml
+
+# Visual Studio 自动生成的辅助文件。
+*_i.c
+*_p.c
+*_h.h
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.log
+*.tlog
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+
+# Chutzpah 测试工具生成文件。
+_Chutzpah*
+
+# Visual C++ 编译缓存文件。
+ipch/
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+
+# Visual Studio 性能分析器输出。
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# Visual Studio 跟踪文件。
+*.e2e
+
+# TFS 2012 本地工作区元数据。
+$tf/
+
+# Guidance Automation Toolkit 生成文件。
+*.gpState
+
+# ReSharper .NET 开发工具生成的缓存和用户配置。
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# TeamCity 构建工具生成文件。
+_TeamCity*
+
+# dotCover 代码覆盖率分析结果。
+*.dotCover
+
+# AxoCover 代码覆盖率分析结果。
+.axoCover/*
+!.axoCover/settings.json
+
+# Coverlet 跨平台代码覆盖率测试输出。
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# Visual Studio 代码覆盖率结果。
+*.coverage
+*.coveragexml
+
+# NCrunch 持续测试缓存。
+_NCrunch_*
+.*crunch*.local.xml
+nCrunchTemp_*
+
+# Mighty Moose 工具生成文件。
+*.mm.*
+AutoTest.Net/
+
+# Web Workbench / Sass 编译缓存。
+.sass-cache/
+
+# InstallShield 安装程序构建输出。
+[Ee]xpress/
+
+# DocProject 文档生成扩展输出。
+DocProject/buildhelp/
+DocProject/Help/*.HxT
+DocProject/Help/*.HxC
+DocProject/Help/*.hhc
+DocProject/Help/*.hhk
+DocProject/Help/*.hhp
+DocProject/Help/Html2
+DocProject/Help/html
+
+# ClickOnce 部署目录。
+publish/
+
+# Web 发布输出目录。
+*.[Pp]ublish.xml
+*.azurePubxml
+# 注意：如果需要把 Web 部署设置提交到版本库，请取消下一条规则的注释；
+# 但数据库连接字符串（可能包含密码）将以未加密形式保存。
+*.pubxml
+*.publishproj
+
+# Microsoft Azure Web App 发布设置：若要提交下一类发布配置，
+# 请取消下一条规则的注释；但配置脚本中包含的敏感信息
+# 将不会加密。
+PublishScripts/
+
+# NuGet 下载和还原的程序包目录。
+*.nupkg
+# NuGet 符号包目录。
+*.snupkg
+# Package Restore 会自动还原程序包，因此通常可以忽略 packages 目录
+**/[Pp]ackages/*
+# 但保留 build/ 子目录，因为它可能包含 MSBuild 所需目标文件。
+!**/[Pp]ackages/build/
+# 只有确有需要时才取消下一条规则的注释；该文件通常会在需要时自动重新生成。
+#!**/[Pp]ackages/repositories.config
+# NuGet v3 的 project.json 工作流还会生成以下可忽略文件。
+*.nuget.props
+*.nuget.targets
+
+# Microsoft Azure 构建输出。
+csx/
+*.build.csdef
+
+# Microsoft Azure 模拟器本地状态。
+ecf/
+rcf/
+
+# Windows Store 应用程序包目录和文件。
+AppPackages/
+BundleArtifacts/
+Package.StoreAssociation.xml
+_pkginfo.txt
+*.appx
+*.appxbundle
+*.appxupload
+
+# Visual Studio 缓存文件。
+# 可以忽略以 .cache 结尾的缓存文件
+*.[Cc]ache
+# 但保留以 .cache 结尾的目录。
+!?*.[Cc]ache/
+
+# 其他工具及系统生成的临时文件。
+ClientBin/
+~$*
+*~
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+orleans.codegen.cs
+
+# 将强名称密钥文件纳入版本控制可能带来安全风险。
+# 相关讨论见 GitHub 官方 gitignore 仓库。
+#*.snk
+
+# 如果项目使用多个工作流，可按需取消下一条规则的注释以忽略 bower_components。
+# 该规则是否启用取决于当前前端依赖管理方式。
+#bower_components/
+
+# RIA / Silverlight 项目生成文件。
+Generated_Code/
+
+# 旧项目文件升级转换过程中生成的备份和报告文件；
+# 这些文件用于迁移诊断，正常情况下不需要纳入版本控制，
+# 因为 Git 已经负责跟踪项目源文件。
+_UpgradeReport_Files/
+Backup*/
+UpgradeLog*.XML
+UpgradeLog*.htm
+ServiceFabricBackup/
+*.rptproj.bak
+
+# SQL Server 数据库及本地实例文件。
+*.mdf
+*.ldf
+*.ndf
+
+# 商业智能项目生成文件。
+*.rdl.data
+*.bim.layout
+*.bim_*.settings
+*.rptproj.rsuser
+*- [Bb]ackup.rdl
+*- [Bb]ackup ([0-9]).rdl
+*- [Bb]ackup ([0-9][0-9]).rdl
+
+# Microsoft Fakes 测试替身生成文件。
+FakesAssemblies/
+
+# GhostDoc 插件配置文件。
+*.GhostDoc.xml
+
+# Visual Studio Node.js 工具生成文件。
+.ntvs_analysis.dat
+node_modules/
+
+# Visual Studio 6 构建日志。
+*.plg
+
+# Visual Studio 6 工作区选项文件。
+*.opt
+
+# Visual Studio 6 自动生成的工作区文件（记录打开文件等状态）。
+*.vbw
+
+# Visual Studio 6 自动生成的项目文件（记录项目打开状态等）。
+*.vbp
+
+# Visual Studio 6 工作区和项目文件（记录项目实际包含的文件）。
+*.dsw
+*.dsp
+
+# Visual Studio 6 技术性辅助文件。 
+*.ncb
+*.aps
+
+# Visual Studio LightSwitch 构建输出。
+**/*.HTMLClient/GeneratedArtifacts
+**/*.DesktopClient/GeneratedArtifacts
+**/*.DesktopClient/ModelManifest.xml
+**/*.Server/GeneratedArtifacts
+**/*.Server/ModelManifest.xml
+_Pvt_Extensions
+
+# Paket 依赖管理器生成文件。
+.paket/paket.exe
+paket-files/
+
+# FAKE / F# Make 构建脚本输出。
+.fake/
+
+# CodeRush 个人配置。
+.cr/personal
+
+# Visual Studio Python 工具（PTVS）生成文件。
+__pycache__/
+*.pyc
+
+# 使用 Cake 构建系统时，可按需启用下一条忽略规则。
+# tools/**
+# !tools/packages.config
+
+# Tabs Studio 插件配置。
+*.tss
+
+# Telerik JustMock 配置文件。
+*.jmconfig
+
+# BizTalk 构建输出。
+*.btp.cs
+*.btm.cs
+*.odx.cs
+*.xsd.cs
+
+# OpenCover UI 覆盖率分析结果。
+OpenCover/
+
+# Azure Stream Analytics 本地运行输出。
+ASALocalRun/
+
+# MSBuild 二进制/结构化构建日志。
+*.binlog
+
+# NVIDIA Nsight GPU 调试器配置。
+*.nvuser
+
+# MFractors Xamarin 开发效率工具的工作目录。
+.mfractor/
+
+# Visual Studio 本地历史记录。
+.localhistory/
+
+# Visual Studio 历史记录文件。
+.vshistory/
+
+# BeatPulse 健康检查临时数据库。
+healthchecksdb
+
+# Visual Studio 2017 Package Reference 转换工具的备份目录。
+MigrationBackup/
+
+# Ionide F# / VS Code 工具工作目录。
+.ionide/
+
+# Fody 编译织入工具自动生成的 XML Schema 文件。
+FodyWeavers.xsd
+
+# 使用 VS Code 同时维护多个工具/项目时产生的工作区文件。
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Visual Studio 本地历史记录。 Code
+.history/
+
+# 构建过程生成的 Windows Installer 安装包文件。
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# JetBrains Rider IDE 的项目配置和缓存文件。
+*.sln.iml
