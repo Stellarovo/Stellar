@@ -1,0 +1,71 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 项目构建配置：定义 Windows 桌面可执行程序、目标框架、WPF、清单文件、图标与 unsafe 代码支持。 -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <Authors></Authors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Windows\Assets\appLogo.ico</ApplicationIcon>
+    <DebugType>none</DebugType>
+    <Version />
+    <PackageId></PackageId>
+    <Company />
+    <Product />
+  </PropertyGroup>
+
+  <!-- 资源目录排除规则：避免 Resources 子目录中的文件被重复作为编译、嵌入或 WPF 页面项处理。 -->
+  <ItemGroup>
+    <Compile Remove="Resources\**" />
+    <EmbeddedResource Remove="Resources\**" />
+    <None Remove="Resources\**" />
+    <Page Remove="Resources\**" />
+  </ItemGroup>
+
+  <!-- 默认内容项排除：把稍后显式声明为 Resource 的图标、字体和着色器资源从 None 项中移除，防止重复包含。 -->
+  <ItemGroup>
+    <None Remove="background.jpg" />
+    <None Remove="background1.jpg" />
+    <None Remove="Windows\Assets\appLogo.ico" />
+    <None Remove="Windows\Assets\background.jpg" />
+    <None Remove="Windows\Assets\background1.jpg" />
+    <None Remove="Windows\Assets\KantumruyPro-Regular.ttf" />
+    <None Remove="Windows\Converters\PincushionDistortion.ps" />
+  </ItemGroup>
+
+  <!-- 应用资源：将应用图标、界面字体和已编译像素着色器打包进程序资源。 -->
+  <ItemGroup>
+    <Resource Include="Windows\Assets\appLogo.ico" />
+    <Resource Include="Windows\Assets\background.jpg" />
+    <Resource Include="Windows\Assets\background1.jpg" />
+    <Resource Include="Windows\Assets\KantumruyPro-Regular.ttf">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Windows\Converters\PincushionDistortion.ps" />
+  </ItemGroup>
+
+  <!-- 第三方依赖：为游戏数据 API、系统托盘、EF Core/SQLite、绘图、压缩、系统管理和 WinDivert 网络捕获提供程序集。 -->
+  <ItemGroup>
+    <PackageReference Include="DotNetBungieAPI" Version="2.12.1" />
+    <PackageReference Include="Hardcodet.NotifyIcon.Wpf" Version="1.1.0" />
+    <PackageReference Include="MathConverter" Version="2.2.1-preview" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="7.0.20" />
+    <PackageReference Include="OxyPlot.Wpf" Version="2.1.2" />
+    <PackageReference Include="SharpCompress" Version="0.50.9" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
+    <PackageReference Include="System.Management" Version="7.0.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
+    <PackageReference Include="WindivertDotnet" Version="1.1.2" />
+  </ItemGroup>
+
+  <!-- WPF 页面输出设置：指定自定义 Button.xaml 在构建/发布时按最新文件复制。 -->
+  <ItemGroup>
+    <Page Update="Windows\Controls\Button.xaml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Page>
+  </ItemGroup>
+
+</Project>

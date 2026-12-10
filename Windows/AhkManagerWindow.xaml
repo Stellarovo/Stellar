@@ -1,0 +1,75 @@
+
+<!-- 文件职责：AHK 管理窗口的视觉布局：顶部窗口操作按钮、脚本列表滚动区以及列表内复选框/文本的统一样式。 -->
+
+
+
+
+<Window
+    x:Class="StellarWatch.AhkManagerWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:StellarWatch.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:StellarWatch"
+    xmlns:s="clr-namespace:System;assembly=mscorlib"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Ahk Manager"
+    Width="310"
+    Height="420"
+    Style="{StaticResource TransparentWindow}"
+    mc:Ignorable="d">
+
+    <Grid>
+        
+        <!-- 标题栏工具按钮：提供窗口关闭、目录打开和列表刷新等管理操作。 -->
+        <StackPanel VerticalAlignment="Top" HorizontalAlignment="Right" Orientation="Horizontal" FlowDirection="LeftToRight" Margin="3,7">
+            <StackPanel.Resources>
+                <Style TargetType="controls:WindowControlButton">
+                    <Setter Property="Width" Value="36"/>
+                    <Setter Property="Height" Value="36"/>
+                    <Setter Property="FillColor" Value="{StaticResource InactiveColor}"/>
+                    <Setter Property="Scale" Value="0.6"/>
+                    <Setter Property="MaxScale" Value="0.65"/>
+                </Style>
+            </StackPanel.Resources>
+
+            <controls:WindowControlButton PathData="{StaticResource AhkIcon}" GlowColor="{StaticResource FancyColor}" Click="OpenFolder_Click" ToolTip="打开脚本目录"/>
+            <controls:WindowControlButton PathData="{StaticResource RefreshIcon}" GlowColor="{StaticResource FancyColor}" Click="RefreshButton_Click" ToolTip="刷新脚本列表"/>
+            <controls:WindowControlButton PathData="{StaticResource CloseIcon}" GlowColor="#d93732" Click="ExitButton_Click"/>
+            
+        </StackPanel>
+
+        <Label Content="Ahk Manager" Foreground="{StaticResource AccentColor}" FontSize="21" FontFamily="{StaticResource BigTextFont}" Margin="10,3.5" IsHitTestVisible="False"/>
+
+        
+        <!-- 脚本列表容器：使用滚动区域承载扫描到的 AHK 文件开关。 -->
+        <Border CornerRadius="0,0,10,10" Background="{StaticResource LightBackColor}" Margin="15,45,15,15"
+                BorderThickness="1" BorderBrush="{StaticResource DividorColor}">
+            
+            <!-- 脚本滚动区：当脚本数量超过窗口可用高度时允许纵向滚动。 -->
+            <ScrollViewer x:Name="Scroll" CanContentScroll="True" Margin="6">
+                
+                <!-- 动态脚本列表：由 AhkManagerWindow.UpdateList 在运行时为每个脚本生成复选框和名称。 -->
+                <StackPanel x:Name="Listing" Width="Auto" Orientation="Vertical">
+
+                    <StackPanel.Resources>
+                        <Style TargetType="controls:Checkbox">
+                            <Setter Property="Width" Value="30"/>
+                            <Setter Property="Height" Value="30"/>
+                        </Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Orientation" Value="Horizontal"/>
+                            <Setter Property="Margin" Value="0,0,0,5"/>
+                        </Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Margin" Value="7,0"/>
+                            <Setter Property="Foreground" Value="{StaticResource AccentColor}"/>
+                            <Setter Property="FontFamily" Value="{StaticResource TitleFont}"/>
+                            <Setter Property="FontSize" Value="23"/>
+                        </Style>
+                    </StackPanel.Resources>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>

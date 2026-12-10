@@ -1,0 +1,152 @@
+﻿<!-- 配装切换专属设置控件：由主窗口 AHK 图标下方的独立入口打开，不占用模块详情区。 -->
+<UserControl x:Class="StellarWatch.Windows.Controls.LoadoutSwitcherPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:StellarWatch.Controls"
+             MinWidth="0">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="2,1,2,3">
+            <TextBlock Text="预设方案" Foreground="{StaticResource AccentColor}" FontSize="11" Margin="2,2,0,2" />
+            <UniformGrid Columns="3" Rows="1" x:Name="PresetButtons" Margin="0,0,0,5" />
+
+            <Border Background="{StaticResource LightBackColor}" CornerRadius="6" Padding="4" Margin="0,0,0,4">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock Text="参与循环的配装（最多 20 格）" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" />
+                        <TextBlock x:Name="LoadoutCountText" Text="0/20" Foreground="{StaticResource AccentColor}" FontSize="11" HorizontalAlignment="Right" />
+                    </DockPanel>
+                    <UniformGrid x:Name="LoadoutsGrid" Columns="4" Rows="5" Margin="0,3,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- 将切换模式、终点配装和游戏内按键绑定并排放置，减少纵向占用。 -->
+            <Border Background="{StaticResource LightBackColor}" BorderBrush="{StaticResource DividorColor}" BorderThickness="1" CornerRadius="6" Padding="4" Margin="0,0,0,4">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.15*" />
+                        <ColumnDefinition Width="0.72*" />
+                        <ColumnDefinition Width="1.25*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="20" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="24" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="切换模式" Foreground="{StaticResource AccentColor}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="0" Grid.Column="1" Text="终点配装" Foreground="{StaticResource AccentColor}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="游戏内按键绑定" Foreground="{StaticResource AccentColor}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="3074 UL" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" />
+                    <controls:Button x:Name="Hotkey3074Button" Grid.Row="1" Grid.Column="0" Text="未设置" MaxWidth="100" Margin="3,1" HorizontalAlignment="Right" Click="HotkeyButton_Click" Tag="Hotkey3074Ul" />
+                    <TextBox x:Name="End3074Text" Grid.Row="1" Grid.Column="1" Width="42" Height="21" MaxLength="2" FontSize="11" TextAlignment="Center" HorizontalAlignment="Left" Margin="2,1" ToolTip="终点配装编号（1-20）" />
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="3074 UL" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" />
+                    <controls:Button x:Name="Bind3074UlButton" Grid.Row="1" Grid.Column="2" Text="未设置" MaxWidth="100" Margin="3,1" HorizontalAlignment="Right" Click="HotkeyButton_Click" Tag="Bind3074Ul" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="27K UL" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" />
+                    <controls:Button x:Name="Hotkey27kButton" Grid.Row="2" Grid.Column="0" Text="未设置" MaxWidth="100" Margin="3,1" HorizontalAlignment="Right" Click="HotkeyButton_Click" Tag="Hotkey27kUl" />
+                    <TextBox x:Name="End27kText" Grid.Row="2" Grid.Column="1" Width="42" Height="21" MaxLength="2" FontSize="11" TextAlignment="Center" HorizontalAlignment="Left" Margin="2,1" ToolTip="终点配装编号（1-20）" />
+                    <TextBlock Grid.Row="2" Grid.Column="2" Text="3074 DL" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" />
+                    <controls:Button x:Name="Bind3074DlButton" Grid.Row="2" Grid.Column="2" Text="未设置" MaxWidth="100" Margin="3,1" HorizontalAlignment="Right" Click="HotkeyButton_Click" Tag="Bind3074Dl" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="双 UL" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" />
+                    <controls:Button x:Name="HotkeyBothButton" Grid.Row="3" Grid.Column="0" Text="未设置" MaxWidth="100" Margin="3,1" HorizontalAlignment="Right" Click="HotkeyButton_Click" Tag="HotkeyBoth" />
+                    <TextBox x:Name="EndBothText" Grid.Row="3" Grid.Column="1" Width="42" Height="21" MaxLength="2" FontSize="11" TextAlignment="Center" HorizontalAlignment="Left" Margin="2,1" ToolTip="终点配装编号（1-20）" />
+                    <TextBlock Grid.Row="3" Grid.Column="2" Text="27K UL" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" />
+                    <controls:Button x:Name="Bind27kUlButton" Grid.Row="3" Grid.Column="2" Text="未设置" MaxWidth="100" Margin="3,1" HorizontalAlignment="Right" Click="HotkeyButton_Click" Tag="Bind27kUl" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="无 Port" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" />
+                    <controls:Button x:Name="HotkeyNoPortButton" Grid.Row="4" Grid.Column="0" Text="未设置" MaxWidth="100" Margin="3,1" HorizontalAlignment="Right" Click="HotkeyButton_Click" Tag="HotkeyNoPort" />
+                    <TextBox x:Name="EndNoPortText" Grid.Row="4" Grid.Column="1" Width="42" Height="21" MaxLength="2" FontSize="11" TextAlignment="Center" HorizontalAlignment="Left" Margin="2,1" ToolTip="终点配装编号（1-20）" />
+                </Grid>
+            </Border>
+
+            <!-- 切换时序与高级选项并排显示，减少设置区纵向占用。 -->
+            <Grid Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.15*" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="{StaticResource LightBackColor}" BorderBrush="{StaticResource DividorColor}" BorderThickness="1" CornerRadius="6" Padding="4" Margin="0,0,3,0">
+                    <StackPanel>
+                        <TextBlock Text="切换时序（毫秒）" Foreground="{StaticResource AccentColor}" FontSize="11" Margin="2,1,0,4" />
+                        <UniformGrid Columns="2" Rows="3">
+                            <StackPanel Orientation="Horizontal" Margin="2"><TextBlock Text="3074 总时长" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center"/><TextBox x:Name="SwapTimeText" Width="46" Height="20" Margin="4,0,0,0" FontSize="11" /></StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="2"><TextBlock Text="27K 时长" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center"/><TextBox x:Name="SwapTime27kText" Width="46" Height="20" Margin="4,0,0,0" FontSize="11" /></StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="2"><TextBlock Text="无 Port 时长" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center"/><TextBox x:Name="SwapTimeNoneText" Width="46" Height="20" Margin="4,0,0,0" FontSize="11" /></StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="2"><TextBlock Text="格间延迟" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center"/><TextBox x:Name="DelayText" Width="46" Height="20" Margin="4,0,0,0" FontSize="11" /></StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="2"><TextBlock Text="解除延迟" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center"/><TextBox x:Name="UntickDelayText" Width="46" Height="20" Margin="4,0,0,0" FontSize="11" /></StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="2"><TextBlock Text="Bridge 轮询" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center"/><TextBox x:Name="BridgePollText" Width="46" Height="20" Margin="4,0,0,0" FontSize="11" /></StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Background="{StaticResource LightBackColor}" BorderBrush="{StaticResource DividorColor}" BorderThickness="1" CornerRadius="6" Padding="4" Margin="3,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="高级选项" Foreground="{StaticResource AccentColor}" FontSize="11" Margin="2,1,0,4" />
+                        <UniformGrid Columns="2" Rows="3" Margin="1,0,0,0">
+                            <StackPanel Orientation="Horizontal"><controls:Checkbox x:Name="F1AfterCB" Width="15" Height="15" Click="OptionCheckbox_Click" Tag="F1After"/><TextBlock Text="切换后关闭背包" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" Margin="3,0,0,0"/></StackPanel>
+                            <StackPanel Orientation="Horizontal"><controls:Checkbox x:Name="ShowTimerCB" Width="15" Height="15" Click="OptionCheckbox_Click" Tag="ShowTimer"/><TextBlock Text="显示切换计时" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" Margin="3,0,0,0"/></StackPanel>
+                            <StackPanel Orientation="Horizontal"><controls:Checkbox x:Name="AutoBufferCB" Width="15" Height="15" Click="OptionCheckbox_Click" Tag="AutoBuffer"/><TextBlock Text="自动关闭 Buffering" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" Margin="3,0,0,0"/></StackPanel>
+                            <StackPanel Orientation="Horizontal"><controls:Checkbox x:Name="Use3074DlCB" Width="15" Height="15" Click="OptionCheckbox_Click" Tag="Use3074Dl"/><TextBlock Text="启用 3074 DL" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" Margin="3,0,0,0"/></StackPanel>
+                            <StackPanel Orientation="Horizontal"><controls:Checkbox x:Name="EnhancedDelayCB" Width="15" Height="15" Click="OptionCheckbox_Click" Tag="EnhancedDelay"/><TextBlock Text="增强延迟检测" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" Margin="3,0,0,0"/></StackPanel>
+                            <StackPanel Orientation="Horizontal"><controls:Checkbox x:Name="BridgeEnabledCB" Width="15" Height="15" Click="OptionCheckbox_Click" Tag="BridgeEnabled"/><TextBlock Text="Stopwatch Bridge" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" Margin="3,0,0,0"/></StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Expander Header="自定义分辨率坐标（20 格）" Foreground="{StaticResource TitleColor}" FontSize="10" Margin="0,1,0,3">
+                <StackPanel Margin="2,4">
+                    <TextBlock x:Name="CoordinateHint" Text="仅在 1920×1080、2560×1440、1280×768 以外的分辨率需要填写。坐标为屏幕绝对坐标。" TextWrapping="Wrap" Foreground="{StaticResource TitleColor}" FontSize="11" Margin="0,0,0,4" />
+                    <UniformGrid x:Name="CoordinatesGrid" Columns="4" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,4,0,0">
+                        <controls:Button x:Name="StartCoordinateCaptureButton" Text="点击采集 20 格" Width="104" Height="22" Click="StartCoordinateCapture_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Expander>
+
+            <Expander Header="完整统计详情 / 运行状态" Foreground="{StaticResource TitleColor}" FontSize="10" Margin="0,1,0,1">
+                <Grid Margin="2,4,2,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.15*" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="{StaticResource LightBackColor}" BorderBrush="{StaticResource DividorColor}" BorderThickness="1" CornerRadius="6" Padding="6" Margin="0,0,3,0">
+                        <StackPanel>
+                            <DockPanel LastChildFill="False">
+                                <TextBlock Text="原生 C# 引擎" Foreground="{StaticResource AccentColor}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <TextBlock x:Name="StatusText" Text="未启动" Foreground="{StaticResource TitleColor}" FontSize="11" VerticalAlignment="Center" Margin="8,0,0,0" />
+                            </DockPanel>
+                            <!-- 运行状态恢复为原来的两列并排布局：左列显示键盘/Bridge，右列显示执行/监听。 -->
+                            <Grid Margin="0,5,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.2*" />
+                                    <ColumnDefinition Width="1*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="22" />
+                                    <RowDefinition Height="22" />
+                                </Grid.RowDefinitions>
+                                <TextBlock x:Name="HookStatusText" Grid.Row="0" Grid.Column="0" Text="键盘钩子：未安装" Foreground="{StaticResource TitleColor}" FontSize="11" Margin="1,2" VerticalAlignment="Center" />
+                                <TextBlock x:Name="SwitchStatusText" Grid.Row="0" Grid.Column="1" Text="执行状态：空闲" Foreground="{StaticResource TitleColor}" FontSize="11" Margin="1,2" VerticalAlignment="Center" />
+                                <TextBlock x:Name="BridgeStatusText" Grid.Row="1" Grid.Column="0" Text="Bridge：未运行" Foreground="{StaticResource TitleColor}" FontSize="11" Margin="1,2" VerticalAlignment="Center" />
+                                <TextBlock x:Name="PauseStatusText" Grid.Row="1" Grid.Column="1" Text="输入监听：停止" Foreground="{StaticResource TitleColor}" FontSize="11" Margin="1,2" VerticalAlignment="Center" />
+                            </Grid>
+                            <TextBlock x:Name="LastTriggerText" Text="最近触发：暂无" Foreground="{StaticResource AccentColor}" FontSize="10" Margin="1,4,1,0" TextWrapping="Wrap" />
+                            <TextBlock x:Name="InputBindingSummaryText" Text="游戏按键映射：读取中" Foreground="{StaticResource TitleColor}" FontSize="9" Margin="1,2,1,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Background="{StaticResource LightBackColor}" BorderBrush="{StaticResource DividorColor}" BorderThickness="1" CornerRadius="6" Padding="6" Margin="3,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="切换统计" Foreground="{StaticResource AccentColor}" FontSize="11" FontWeight="SemiBold" Margin="1,0,1,3" />
+                            <TextBlock x:Name="StatisticsText" Text="总切换 0 · 3074 UL 0 · 27K UL 0" Foreground="{StaticResource TitleColor}" FontSize="10" FontWeight="SemiBold" TextWrapping="Wrap" Margin="1,0,1,5" />
+                            <TextBlock x:Name="DetailedStatisticsText" Text="暂无统计数据" Foreground="{StaticResource TitleColor}" FontSize="10" LineHeight="16" TextWrapping="Wrap" Margin="1,0,1,1" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Expander>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
