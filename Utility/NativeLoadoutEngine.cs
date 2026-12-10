@@ -20,7 +20,7 @@ namespace StellarWatch.Utility
         private const int WmLeftButtonDown = 0x0201, WmRightButtonDown = 0x0204, WmMiddleButtonDown = 0x0207, WmMouseWheel = 0x020A, WmXButtonDown = 0x020B, WmMouseHWheel = 0x020E;
         private const uint InputMouse = 0, InputKeyboard = 1;
         private const uint MouseLeftDown = 0x0002, MouseLeftUp = 0x0004;
-        private readonly Dictionary<int, (int X, int Y)> _coordinates;
+        private Dictionary<int, (int X, int Y)> _coordinates;
         private readonly LowLevelKeyboardProc _hookProc;
         private readonly LowLevelMouseProc _mouseHookProc;
         private IntPtr _hook;
@@ -107,6 +107,7 @@ namespace StellarWatch.Utility
 
         public void SetPaused(bool value) => _paused = value;
         public void UpdateSettings(LoadoutSwitcherSettings value) => _settings = value;
+        public void UpdateCoordinates(Dictionary<int, (int X, int Y)> value) => _coordinates = new Dictionary<int, (int X, int Y)>(value);
 
         private IntPtr KeyboardHook(int code, IntPtr message, IntPtr data)
         {
@@ -280,18 +281,16 @@ namespace StellarWatch.Utility
                 if (invLeave)
                 {
                     TapKey(0x70); SendMouseButton(false);
-                    await Task.Delay(100, token);
                     if (_paused) { ReleaseInputs(); return; }
                     if (bufferingManaged)
                     {
                         DestinyConfigIntegration.SetBuffering(true, LoadoutSwitcherService.DestinyConfigFile);
                         bufferingNeedsRestore = true;
                     }
-                    await Task.Delay(10, token);
                     if (_paused) { ReleaseInputs(); return; }
                     for (var i = 0; i < 40; i++)
                     {
-                        SetCursorPos(ScaleX(10), Math.Max(1, System.Windows.Forms.Screen.PrimaryScreen!.Bounds.Height / 2));
+                        SetCursorPos(ScaleX(5), Math.Max(1, System.Windows.Forms.Screen.PrimaryScreen!.Bounds.Height / 2));
                         SendKey(0x25, true); SendKey(0x25, false); ClickLeft();
                         await PreciseDelayAsync(1, token);
                         if (IsPanelReady()) break;
@@ -311,7 +310,7 @@ namespace StellarWatch.Utility
                 }
 
                 var waitStart = Clock.ElapsedMilliseconds;
-                while (!IsPanelReady() && Clock.ElapsedMilliseconds - waitStart < 100)
+                while (!IsPanelReady() && Clock.ElapsedMilliseconds - waitStart < 30)
                     await PreciseDelayAsync(1, token);
 
                 var start = Clock.ElapsedMilliseconds;

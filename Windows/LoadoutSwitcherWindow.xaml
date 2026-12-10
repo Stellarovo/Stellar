@@ -17,6 +17,7 @@
             <Setter Property="BorderThickness" Value="0,0,0,1" />
             <Setter Property="Padding" Value="3,1" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="ContextMenu" Value="{x:Null}" />
         </Style>
     </Window.Resources>
     <Border CornerRadius="12">

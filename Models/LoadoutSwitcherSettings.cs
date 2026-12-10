@@ -55,7 +55,7 @@ namespace StellarWatch.Models
         public int SwapTimeOverall { get; set; }
         public int SwapTime27k { get; set; }
         public int SwapTimeNone { get; set; }
-        public int DelayBetweenLoadouts { get; set; } = 40;
+        public int DelayBetweenLoadouts { get; set; } = 20;
         public int UntickDelay { get; set; }
         public bool F1AfterSwaps { get; set; }
         public bool ShowSwapTimer { get; set; }

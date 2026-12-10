@@ -43,7 +43,7 @@ namespace StellarWatch.Windows.Controls
             // 延迟挂接鼠标 Hook，避免将点击“开始采集”按钮本身误记为第 1 格坐标。
             _coordinateCaptureStartTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(350) };
             _coordinateCaptureStartTimer.Tick += (_, _) => BeginCoordinateCaptureListening();
-            _autoSaveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
+            _autoSaveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
             _autoSaveTimer.Tick += (_, _) => { _autoSaveTimer.Stop(); SaveAndApplySilently(); };
             _statusTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
             _statusTimer.Tick += (_, _) => { if (IsVisible) RefreshStatus(); };
@@ -163,7 +163,8 @@ namespace StellarWatch.Windows.Controls
             FontSize = 9,
             Padding = new Thickness(2, 0, 2, 0),
             Margin = new Thickness(1, 0, 1, 0),
-            VerticalContentAlignment = VerticalAlignment.Center
+            VerticalContentAlignment = VerticalAlignment.Center,
+            ContextMenu = null
         };
 
         private void LoadControlsFromSettings()
@@ -341,12 +342,19 @@ namespace StellarWatch.Windows.Controls
                     foreach (var item in _coordinateInputs)
                     {
                         if (!int.TryParse(item.Value.X.Text, out var x) || !int.TryParse(item.Value.Y.Text, out var y) || x <= 0 || y <= 0)
+                        {
+                            LoadoutSwitcherService.ApplySettings(_settings);
                             return;
+                        }
                         coordinates[item.Key] = (x, y);
                     }
                     LoadoutSwitcherService.SaveCoordinates(coordinates);
+                    LoadoutSwitcherService.ApplySettings(_settings, coordinates);
                 }
-                LoadoutSwitcherService.Restart();
+                else
+                {
+                    LoadoutSwitcherService.ApplySettings(_settings);
+                }
                 RefreshStatus();
             }
             catch (Exception ex)
@@ -710,7 +718,7 @@ namespace StellarWatch.Windows.Controls
             if (save && _capturedCoordinates.Count == 20)
             {
                 LoadoutSwitcherService.SaveCoordinates(_capturedCoordinates);
-                LoadoutSwitcherService.Restart();
+                LoadoutSwitcherService.ApplySettings(_settings, _capturedCoordinates);
                 RefreshStatus();
                 CoordinateHint.Text = "20 格坐标已保存并重新加载。坐标为屏幕物理像素。";
                 MessageBox.Show("已采集并保存全部 20 格配装坐标。", "配装坐标", MessageBoxButton.OK, MessageBoxImage.Information);

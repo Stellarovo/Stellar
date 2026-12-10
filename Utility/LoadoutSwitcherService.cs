@@ -292,6 +292,20 @@ namespace StellarWatch.Utility
             }
         }
 
+        public static void ApplySettings(LoadoutSwitcherSettings settings, Dictionary<int, (int X, int Y)>? coordinates = null)
+        {
+            lock (EngineGate)
+            {
+                _settings = settings;
+                if (_engine?.IsRunning == true)
+                {
+                    _engine.UpdateSettings(settings);
+                    if (coordinates != null)
+                        _engine.UpdateCoordinates(coordinates);
+                }
+            }
+        }
+
         public static void Restart()
         {
             lock (EngineGate)
@@ -478,7 +492,7 @@ namespace StellarWatch.Utility
             preset.SwapTimeOverall = Math.Max(0, ReadInt(ini, "settings", "SwapTimeOverall", 0));
             preset.SwapTime27k = Math.Max(0, ReadInt(ini, "settings", "SwapTime27k", 0));
             preset.SwapTimeNone = Math.Max(0, ReadInt(ini, "settings", "SwapTime_none", 0));
-            preset.DelayBetweenLoadouts = Math.Max(0, ReadInt(ini, "settings", "DelayBetweenLoadouts", 40));
+            preset.DelayBetweenLoadouts = Math.Max(0, ReadInt(ini, "settings", "DelayBetweenLoadouts", 20));
             preset.UntickDelay = Math.Max(0, ReadInt(ini, "settings", "untick_delay", 0));
             preset.F1AfterSwaps = ReadBool(ini, "settings", "F1AfterSwaps", false);
             preset.ShowSwapTimer = ReadBool(ini, "settings", "swap_timer", false);
