@@ -280,7 +280,7 @@ namespace StellarWatch.Utility
                 }
                 if (invLeave)
                 {
-                    TapKey(0x70); await PreciseDelayAsync(5, token);
+                    TapKey(0x70); await PreciseDelayAsync(10, token);
                     if (_paused) { ReleaseInputs(); return; }
                     if (bufferingManaged)
                     {
