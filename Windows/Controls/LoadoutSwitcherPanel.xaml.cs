@@ -100,12 +100,12 @@ namespace StellarWatch.Windows.Controls
                 {
                     Text = $"预设 {preset}",
                     Tag = preset,
-                    Width = 86,
-                    Height = 24,
-                    Margin = new Thickness(2),
+                    Width = 82,
+                    Height = 23,
+                    Margin = new Thickness(2, 1, 2, 1),
                     Foreground = (System.Windows.Media.SolidColorBrush)Application.Current.FindResource("TitleColor"),
                     Background = (System.Windows.Media.SolidColorBrush)Application.Current.FindResource("LightBackColor"),
-                    CornerRadius = new CornerRadius(5)
+                    CornerRadius = new CornerRadius(6)
                 };
                 button.Click += Preset_Click;
                 PresetButtons.Children.Add(button);
@@ -116,15 +116,15 @@ namespace StellarWatch.Windows.Controls
         {
             for (var i = 1; i <= 20; i++)
             {
-                var host = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(1, 2, 1, 2) };
-                var check = new StellarWatch.Controls.Checkbox { Width = 13, Height = 13, Tag = i };
+                var host = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(1, 1, 1, 1) };
+                var check = new StellarWatch.Controls.Checkbox { Width = 14, Height = 14, Tag = i };
                 check.Click += LoadoutCheck_Click;
                 host.Children.Add(check);
                 host.Children.Add(new TextBlock
                 {
                     Text = i.ToString(CultureInfo.InvariantCulture),
                     Foreground = (Brush)Application.Current.FindResource("TitleColor"),
-                    FontSize = 9,
+                    FontSize = 10,
                     VerticalAlignment = VerticalAlignment.Center,
                     Margin = new Thickness(3, 0, 0, 0)
                 });
@@ -256,6 +256,9 @@ namespace StellarWatch.Windows.Controls
                 {
                     button.Background = (System.Windows.Media.SolidColorBrush)Application.Current.FindResource(
                         preset == _settings.ActivePreset ? "AccentColor" : "LightBackColor");
+                    button.Foreground = preset == _settings.ActivePreset
+                        ? System.Windows.Media.Brushes.Black
+                        : (System.Windows.Media.SolidColorBrush)Application.Current.FindResource("TitleColor");
                 }
             }
         }

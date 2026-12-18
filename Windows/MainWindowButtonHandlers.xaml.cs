@@ -311,7 +311,6 @@ namespace StellarWatch
 
             var window = new LoadoutSwitcherWindow
             {
-                Owner = this,
                 Left = this.Left + this.Width + 4,
                 Top = this.Top
             };

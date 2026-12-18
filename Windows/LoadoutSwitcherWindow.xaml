@@ -3,12 +3,12 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:StellarWatch.Controls"
         xmlns:views="clr-namespace:StellarWatch.Windows.Controls"
-        Title="配装切换" Width="760" Height="610" MinWidth="700" MinHeight="540"
+        Title="配装切换" Width="660" Height="520" MinWidth="620" MinHeight="470"
         WindowStartupLocation="Manual" Style="{StaticResource TransparentWindow}">
     <Window.Resources>
         <!-- 输入控件统一使用 StellarWatch 深色主题，与主界面及其他设置窗口保持一致。 -->
         <Style TargetType="TextBox">
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="11" />
             <Setter Property="FontFamily" Value="{StaticResource Kantumruy}" />
             <Setter Property="Foreground" Value="{StaticResource AccentColor}" />
             <Setter Property="CaretBrush" Value="White" />
@@ -22,36 +22,36 @@
     </Window.Resources>
     <Border CornerRadius="12">
         <Border.Background>
-            <ImageBrush ImageSource="/Windows/Assets/background1.jpg"
+            <ImageBrush ImageSource="/Windows/Assets/background.jpg"
                         Stretch="UniformToFill"
-                        Opacity="0.55" />
+                        Opacity="0.8" />
         </Border.Background>
         <Grid Margin="8,5,8,8">
             <Grid.RowDefinitions>
-                <RowDefinition Height="36" />
+                <RowDefinition Height="34" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
             <Grid Grid.Row="0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="配装切换" FontSize="20" FontFamily="{StaticResource BigTextFont}"
                                Foreground="{StaticResource AccentColor}" VerticalAlignment="Center" />
-                    <TextBlock Text="NATIVE ENGINE" FontSize="9" FontFamily="{StaticResource TitleFont}"
-                               Foreground="{StaticResource InactiveColor}" VerticalAlignment="Center" Margin="12,5,0,0" />
+                    <TextBlock Text="NATIVE ENGINE" FontSize="10" FontFamily="{StaticResource TitleFont}"
+                               Foreground="{StaticResource AccentColor}" Opacity="0.65" VerticalAlignment="Center" Margin="12,5,0,0" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <!-- 小尺寸图标按钮，并在刷新与关闭之间留出间距，避免视觉上挤在一起。 -->
-                    <controls:WindowControlButton Width="28" Height="28" Scale="0.58" MaxScale="0.72"
-                                                  Margin="0,0,9,0" PathData="{StaticResource RefreshIcon}"
+                    <controls:WindowControlButton Width="26" Height="26" Scale="0.58" MaxScale="0.72"
+                                                  Margin="0,0,6,0" PathData="{StaticResource RefreshIcon}"
                                                   FillColor="{StaticResource InactiveColor}" GlowColor="{StaticResource FancyColor}"
                                                   Click="Refresh_Click" ToolTip="刷新状态" />
-                    <controls:WindowControlButton Width="28" Height="28" Scale="0.58" MaxScale="0.72"
+                    <controls:WindowControlButton Width="26" Height="26" Scale="0.58" MaxScale="0.72"
                                                   Margin="0,0,2,0" PathData="{StaticResource CloseIcon}"
                                                   FillColor="{StaticResource InactiveColor}" GlowColor="#d93732"
                                                   Click="Close_Click" ToolTip="关闭窗口" />
                 </StackPanel>
             </Grid>
             <Border Grid.Row="1" Background="{StaticResource LightBackColor}" CornerRadius="11"
-                    BorderBrush="{StaticResource DividorColor}" BorderThickness="1" Padding="8">
+                    BorderBrush="{StaticResource DividorColor}" BorderThickness="1" Padding="6">
                 <views:LoadoutSwitcherPanel x:Name="LoadoutPanel" />
             </Border>
         </Grid>
