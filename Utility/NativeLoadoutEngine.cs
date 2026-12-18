@@ -291,13 +291,7 @@ namespace StellarWatch.Utility
                     for (var i = 0; i < 40; i++)
                     {
                         SetCursorPos(ScaleX(5), Math.Max(1, System.Windows.Forms.Screen.PrimaryScreen!.Bounds.Height / 2));
-                        SendKey(0x25, true); SendKey(0x25, false);
-                        if (i == 0)
-                        {
-                            // 启动绑定紧跟第一次方向左；后续界面检测重试不重复发送。
-                            await SendInitialBindingsAsync();
-                            if (_paused) { ReleaseInputs(); return; }
-                        }
+                        SendKey(0x25, true); SendKey(0x25, false);await PreciseDelayAsync(5, token);
                         ClickLeft();
                         await PreciseDelayAsync(1, token);
                         if (IsPanelReady()) break;
